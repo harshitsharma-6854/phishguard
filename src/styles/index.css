@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #0F1013;
+    color: #E2E2E9;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    @apply antialiased selection:bg-primary/20 selection:text-on-primary-container;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role='tab']:focus-visible,
+  [role='switch']:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-surface-container-lowest;
+  }
+}
+
+.soc-surface {
+  background-color: #14161A;
+  border-color: #2E3036;
+}
+
+.soc-panel-lowest {
+  background-color: #090A0C;
+  border-color: #2E3036;
+}
+
+.soc-header-bar {
+  background-color: #090A0C;
+  border-bottom: 1px solid #2E3036;
+}
+
+/* Crisp custom scrollbars matching Tactical Swiss-Grid aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090A0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E3036;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #464952;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "PhishGuard – Website Security Scanner",
+    "description": "Extension display name shown in Chrome Web Store and extension manager."
+  },
+  "extDescription": {
+    "message": "Privacy-conscious website security scanner with URL, domain, brand impersonation, behavioral DOM analysis, and opt-in public threat intelligence.",
+    "description": "Extension summary shown in Chrome Web Store and extension details."
+  },
+  "actionTitle": {
+    "message": "PhishGuard Security Scanner",
+    "description": "Tooltip shown when hovering the browser toolbar icon."
+  },
+  "appTagline": {
+    "message": "Browse Smart. Stay Protected.",
+    "description": "Product tagline displayed across Popup and Dashboard headers."
+  },
+  "verdictSafe": {
+    "message": "Low Risk",
+    "description": "Human-readable label when risk assessment indicates low detected risk."
+  },
+  "verdictSuspicious": {
+    "message": "Suspicious",
+    "description": "Human-readable label when risk assessment indicates suspicious indicators."
+  },
+  "verdictMalicious": {
+    "message": "High Risk",
+    "description": "Human-readable label when risk assessment indicates high phishing or malicious risk."
+  },
+  "verdictNotEvaluated": {
+    "message": "Not Evaluated",
+    "description": "Human-readable label when the target page has not been scanned or cannot be inspected."
+  },
+  "popupScanButton": {
+    "message": "Scan Website",
+    "description": "Primary button label in the extension popup to trigger an inspection."
+  },
+  "popupScanningButton": {
+    "message": "Scanning...",
+    "description": "Button label while a scan is in progress."
+  },
+  "popupOpenDashboard": {
+    "message": "Open Dashboard",
+    "description": "Action button to open the full PhishGuard Security Dashboard."
+  },
+  "popupInspectablePrivacy": {
+    "message": "Local inspection active — no passwords or form values read",
+    "description": "Privacy assurance indicator shown in the popup footer."
+  },
+  "popupUnsupportedPage": {
+    "message": "Browser-internal or non-HTTP(S) pages cannot be inspected by PhishGuard.",
+    "description": "Message shown when the active tab URL is chrome://, about:, or otherwise non-inspectable."
+  },
+  "bannerHeadlineHigh": {
+    "message": "PhishGuard High-Risk Security Alert",
+    "description": "In-page warning banner headline for malicious verdict."
+  },
+  "bannerHeadlineSuspicious": {
+    "message": "PhishGuard Suspicious Website Warning",
+    "description": "In-page warning banner headline for suspicious verdict."
+  },
+  "bannerPrivacyNote": {
+    "message": "PhishGuard does not collect passwords, cookies, or form input.",
+    "description": "Privacy notice inside the in-page Shadow DOM warning banner."
+  },
+  "bannerViewDetails": {
+    "message": "Inspect Analysis",
+    "description": "Button inside the warning banner to open detailed findings."
+  },
+  "bannerDismiss": {
+    "message": "Dismiss for this site",
+    "description": "Button inside the warning banner to dismiss alerts for the current origin."
+  },
+  "dashboardTitle": {
+    "message": "Security Operations Console",
+    "description": "Main dashboard header title."
+  },
+  "skipToMainContent": {
+    "message": "Skip to main content",
+    "description": "Accessibility skip link label."
+  },
+  "tabOverview": {
+    "message": "Overview",
+    "description": "Dashboard tab label for overview."
+  },
+  "tabHistory": {
+    "message": "Scan History",
+    "description": "Dashboard tab label for scan history."
+  },
+  "tabAnalysis": {
+    "message": "Website Analysis",
+    "description": "Dashboard tab label for website analysis."
+  },
+  "tabModules": {
+    "message": "Detection Modules",
+    "description": "Dashboard tab label for detection modules."
+  },
+  "tabThreatIntel": {
+    "message": "Threat Intelligence",
+    "description": "Dashboard tab label for threat intelligence."
+  },
+  "tabSettings": {
+    "message": "Settings",
+    "description": "Dashboard tab label for settings."
+  },
+  "scheduledRefreshTitle": {
+    "message": "Scheduled Background Refresh",
+    "description": "Section title for scheduled threat intelligence alarms."
+  },
+  "customBrandsTitle": {
+    "message": "Custom Protected Brands",
+    "description": "Section title for user-defined brand impersonation protection."
+  },
+  "contextInspectLink": {
+    "message": "Inspect link with PhishGuard",
+    "description": "Context menu label for inspecting a hyperlink before navigating."
+  },
+  "quickTrustSite": {
+    "message": "Trust Domain",
+    "description": "Quick action button to add current hostname to user allowlist."
+  },
+  "quickBlockSite": {
+    "message": "Block Domain",
+    "description": "Quick action button to add current hostname to user blocklist."
+  },
+  "quickProtectBrand": {
+    "message": "Protect Brand",
+    "description": "Quick action button to protect the current domain as a custom brand."
+  },
+  "errorGeneric": {
+    "message": "An unexpected extension error occurred.",
+    "description": "Fallback localized error message."
+  }
+}

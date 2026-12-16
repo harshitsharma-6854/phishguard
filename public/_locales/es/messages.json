@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "PhishGuard – Escáner de Seguridad Web",
+    "description": "Nombre de la extensión."
+  },
+  "extDescription": {
+    "message": "Escáner de seguridad web centrado en la privacidad con análisis de URL, dominio, suplantación de marca, DOM y fuentes de amenazas opcionales.",
+    "description": "Descripción de la extensión."
+  },
+  "actionTitle": {
+    "message": "Escáner de Seguridad PhishGuard",
+    "description": "Título del botón de la barra de herramientas."
+  },
+  "appTagline": {
+    "message": "Navega Inteligente. Mantente Protegido.",
+    "description": "Eslogan del producto."
+  },
+  "verdictSafe": {
+    "message": "Seguro",
+    "description": "Etiqueta cuando la evaluación indica riesgo bajo."
+  },
+  "verdictSuspicious": {
+    "message": "Sospechoso",
+    "description": "Etiqueta cuando se detectan indicadores sospechosos."
+  },
+  "verdictMalicious": {
+    "message": "Alto Riesgo",
+    "description": "Etiqueta cuando la evaluación indica riesgo alto."
+  },
+  "verdictNotEvaluated": {
+    "message": "No Evaluado",
+    "description": "Etiqueta cuando el sitio aún no ha sido evaluado."
+  },
+  "popupScanButton": {
+    "message": "Escanear Sitio",
+    "description": "Botón principal para iniciar el análisis."
+  },
+  "popupScanningButton": {
+    "message": "Escaneando...",
+    "description": "Texto mientras el escaneo está en curso."
+  },
+  "popupOpenDashboard": {
+    "message": "Abrir Panel",
+    "description": "Botón para abrir el panel completo."
+  },
+  "popupInspectablePrivacy": {
+    "message": "Inspección local activa: sin lectura de contraseñas o formularios",
+    "description": "Indicador de privacidad en el popup."
+  },
+  "popupUnsupportedPage": {
+    "message": "Las páginas internas del navegador o no HTTP(S) no pueden inspeccionarse.",
+    "description": "Mensaje para páginas no inspeccionables."
+  },
+  "bannerHeadlineHigh": {
+    "message": "Alerta de Seguridad de Alto Riesgo PhishGuard",
+    "description": "Encabezado de advertencia de alto riesgo."
+  },
+  "bannerHeadlineSuspicious": {
+    "message": "Advertencia de Sitio Sospechoso PhishGuard",
+    "description": "Encabezado de advertencia de sitio sospechoso."
+  },
+  "bannerPrivacyNote": {
+    "message": "PhishGuard no recopila contraseñas, cookies ni datos de formularios.",
+    "description": "Nota de privacidad del banner."
+  },
+  "bannerViewDetails": {
+    "message": "Ver Análisis",
+    "description": "Botón para inspeccionar detalles."
+  },
+  "bannerDismiss": {
+    "message": "Ocultar para este sitio",
+    "description": "Botón para descartar alertas en el origen actual."
+  },
+  "dashboardTitle": {
+    "message": "Consola de Operaciones de Seguridad",
+    "description": "Título principal del panel."
+  },
+  "skipToMainContent": {
+    "message": "Saltar al contenido principal",
+    "description": "Enlace de accesibilidad."
+  },
+  "tabOverview": {
+    "message": "Resumen",
+    "description": "Pestaña de resumen."
+  },
+  "tabHistory": {
+    "message": "Historial",
+    "description": "Pestaña de historial de escaneos."
+  },
+  "tabAnalysis": {
+    "message": "Análisis Web",
+    "description": "Pestaña de análisis del sitio."
+  },
+  "tabModules": {
+    "message": "Módulos",
+    "description": "Pestaña de módulos de detección."
+  },
+  "tabThreatIntel": {
+    "message": "Inteligencia",
+    "description": "Pestaña de fuentes de amenazas."
+  },
+  "tabSettings": {
+    "message": "Ajustes",
+    "description": "Pestaña de configuración."
+  },
+  "scheduledRefreshTitle": {
+    "message": "Actualización Programada",
+    "description": "Título de actualización automática."
+  },
+  "customBrandsTitle": {
+    "message": "Marcas Protegidas",
+    "description": "Título de marcas personalizadas."
+  },
+  "contextInspectLink": {
+    "message": "Inspeccionar enlace con PhishGuard",
+    "description": "Opción de menú contextual para pre-inspeccionar enlaces."
+  },
+  "quickTrustSite": {
+    "message": "Confiar Dominio",
+    "description": "Botón rápido para añadir el dominio a la lista blanca."
+  },
+  "quickBlockSite": {
+    "message": "Bloquear Dominio",
+    "description": "Botón rápido para añadir el dominio a la lista de bloqueo."
+  },
+  "quickProtectBrand": {
+    "message": "Proteger Marca",
+    "description": "Botón rápido para proteger el dominio actual como marca."
+  },
+  "errorGeneric": {
+    "message": "Ocurrió un error inesperado en la extensión.",
+    "description": "Mensaje de error genérico."
+  }
+}

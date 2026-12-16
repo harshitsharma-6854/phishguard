@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build & release artifacts
+dist/
+release/
+
+# Test & coverage outputs
+test-results/
+playwright-report/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# macOS / Editor metadata
+.DS_Store
+*.log
