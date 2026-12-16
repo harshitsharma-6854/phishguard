@@ -1,12 +1,32 @@
-# PhishGuard – Website Security Scanner
+<div align="center">
 
-**Tagline:** *Browse Smart. Stay Protected.*
+<img src="assets/banner.png" alt="PhishGuard – Website Security Scanner Banner" width="100%" />
 
-**PhishGuard** is a privacy-conscious Chrome Extension (Manifest V3) built with React, TypeScript, Vite, and Tailwind CSS. It delivers an offline-capable phishing detection engine, custom user-protected brand monitoring, behavioral DOM/evasion & navigation analysis, pre-click outbound link inspection, opt-in Download Risk Guard & DNS-over-HTTPS (DoH) enrichment, closed Shadow DOM active protection, opt-in public threat intelligence caching with `chrome.alarms`, multi-locale i18n (`en`, `es`), and full data portability.
+<br /><br />
+
+![Manifest](https://img.shields.io/badge/Manifest-V3-26C289?style=for-the-badge&labelColor=111822)
+![Stack](https://img.shields.io/badge/Stack-React%20%C2%B7%20TS%20%C2%B7%20Vite-38BDF8?style=for-the-badge&labelColor=111822)
+![Unit Tests](https://img.shields.io/badge/Vitest-91%20Passing-26C289?style=for-the-badge&labelColor=111822)
+![E2E Tests](https://img.shields.io/badge/Playwright-6%20Passing-38BDF8?style=for-the-badge&labelColor=111822)
+![License](https://img.shields.io/badge/License-MIT-8B5CF6?style=for-the-badge&labelColor=111822)
+
+<br />
+
+[![Install](https://img.shields.io/badge/INSTALL-26C289?style=for-the-badge)](#how-to-add-phishguard-to-chrome)
+[![Demo](https://img.shields.io/badge/DEMO-38BDF8?style=for-the-badge)](#demo)
+[![Features](https://img.shields.io/badge/FEATURES-1F2937?style=for-the-badge)](#architecture-overview)
+[![Tests](https://img.shields.io/badge/TESTS-1F2937?style=for-the-badge)](#setup-build--testing)
+[![License](https://img.shields.io/badge/LICENSE-1F2937?style=for-the-badge)](#license)
+
+</div>
+
+<br />
+
+**PhishGuard** (`v0.6.0`) is a privacy-conscious Chrome Extension (**Manifest V3**) built with React, TypeScript, Vite, and Tailwind CSS. It combines deterministic URL/entropy analysis, public-suffix domain parsing, curated & custom brand impersonation detection, DOM/evasion telemetry, pre-click link & download protection, and opt-in public threat feeds inside a Security Operations Center (SOC) interface.
 
 ---
 
-## How to Add PhishGuard to Chrome (Step-by-Step)
+## How to Add PhishGuard to Chrome
 
 ### Option 1: Install from Source (Recommended)
 **Prerequisites:** Node.js 18+ and npm.
@@ -34,6 +54,20 @@ npm run build
 4. Refresh any already-open browser tabs so Chrome attaches PhishGuard's inspection script, then click the toolbar icon to scan or open the Dashboard.
 
 > **Updating later:** Pull the latest changes (`git pull && npm run build`) or extract the new ZIP into the same folder, then click the **Reload** icon on PhishGuard inside `chrome://extensions`.
+
+---
+
+## Demo
+
+### SOC Security Operations Dashboard
+<div align="center">
+  <img src="assets/demo-dashboard.png" alt="PhishGuard SOC Dashboard Demo" width="100%" />
+</div>
+
+### Extension Popup & Verified Security Checks
+<div align="center">
+  <img src="assets/demo-popup.png" alt="PhishGuard Extension Popup Demo" width="380" />
+</div>
 
 ---
 
@@ -163,3 +197,9 @@ For full Chrome Web Store listing copy, privacy disclosures, and submission chec
 - `chrome.webNavigation` exposes redirect qualifiers (`server_redirect` / `client_redirect`) rather than raw HTTP `Location` headers.
 - Scheduled background feed refresh (`chrome.alarms`) is disabled by default (`scheduledRefreshEnabled: false`) and executes only when `externalThreatIntelOptIn` and provider toggles/keys are enabled.
 - Built-in public suffix and brand catalogs cover curated subsets rather than the full Mozilla Public Suffix List (custom brands expand organization-specific monitoring).
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
