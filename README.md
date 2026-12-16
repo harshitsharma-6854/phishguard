@@ -6,6 +6,37 @@
 
 ---
 
+## How to Add PhishGuard to Chrome (Step-by-Step)
+
+### Option 1: Install from Source (Recommended)
+**Prerequisites:** Node.js 18+ and npm.
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/harshitsharma-6854/phishguard.git
+cd phishguard
+
+# 2. Install dependencies and build the extension into dist/
+npm install
+npm run build
+```
+
+3. Open Google Chrome (or Brave / Edge / any Chromium browser) and go to `chrome://extensions`.
+4. Turn **ON** **Developer mode** (toggle in the top-right corner).
+5. Click **Load unpacked**.
+6. Select the generated **`dist/`** folder inside the `phishguard` project directory (the folder containing `manifest.json`).
+7. Click the **Extensions (puzzle piece)** icon in the Chrome toolbar and **Pin PhishGuard** for quick access.
+
+### Option 2: Install from a Packaged ZIP Release (No Build Tools Needed)
+1. Download and extract `phishguard-v0.6.0.zip` into a permanent folder (for example, `phishguard-extension/`).
+2. Open `chrome://extensions` in Chrome and enable **Developer mode** (top-right).
+3. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
+4. Refresh any already-open browser tabs so Chrome attaches PhishGuard's inspection script, then click the toolbar icon to scan or open the Dashboard.
+
+> **Updating later:** Pull the latest changes (`git pull && npm run build`) or extract the new ZIP into the same folder, then click the **Reload** icon on PhishGuard inside `chrome://extensions`.
+
+---
+
 ## Architecture Overview
 
 | Layer | Location | Purpose | Offline Capable? |
@@ -123,11 +154,6 @@ npm run package:release
 ```
 
 For full Chrome Web Store listing copy, privacy disclosures, and submission checklists, see [docs/CHROME_WEB_STORE_RELEASE.md](docs/CHROME_WEB_STORE_RELEASE.md).
-
-### Installing Unpacked in Chrome
-1. Run `npm run build`.
-2. Open `chrome://extensions` and enable **Developer mode**.
-3. Click **Load unpacked** and select `dist/`.
 
 ---
 
