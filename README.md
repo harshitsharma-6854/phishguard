@@ -14,7 +14,7 @@
 
 [![Install](https://img.shields.io/badge/INSTALL-26C289?style=for-the-badge)](#how-to-add-phishguard-to-chrome)
 [![Demo](https://img.shields.io/badge/DEMO-38BDF8?style=for-the-badge)](#demo)
-[![Features](https://img.shields.io/badge/FEATURES-1F2937?style=for-the-badge)](#architecture-overview)
+[![Architecture](https://img.shields.io/badge/ARCHITECTURE-8B5CF6?style=for-the-badge)](#architecture-overview)
 [![Tests](https://img.shields.io/badge/TESTS-1F2937?style=for-the-badge)](#setup-build--testing)
 [![License](https://img.shields.io/badge/LICENSE-1F2937?style=for-the-badge)](#license)
 
@@ -59,19 +59,135 @@ npm run build
 
 ## Demo
 
-### SOC Security Operations Dashboard
+### 1. SOC Security Operations Overview
 <div align="center">
-  <img src="assets/demo-dashboard.png" alt="PhishGuard SOC Dashboard Demo" width="100%" />
+  <img src="assets/demo-dashboard.png" alt="PhishGuard SOC Dashboard Overview" width="100%" />
 </div>
 
-### Extension Popup & Verified Security Checks
+### 2. Website Forensic Analysis & Verified Security Checks
+<div align="center">
+  <img src="assets/demo-analysis.png" alt="PhishGuard Website Security Analysis" width="100%" />
+</div>
+
+### 3. Extension Popup Inspector & Quick Actions
 <div align="center">
   <img src="assets/demo-popup.png" alt="PhishGuard Extension Popup Demo" width="380" />
+</div>
+
+### 4. Detection Modules & Threat Intelligence Matrix
+<div align="center">
+  <img src="assets/demo-modules.png" alt="PhishGuard Detection Modules and Threat Feeds" width="100%" />
+</div>
+
+### 5. Protection Policies, Portability & Privacy Audit
+<div align="center">
+  <img src="assets/demo-settings.png" alt="PhishGuard Settings and Protection Policies" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="assets/demo-audit-modal.png" alt="PhishGuard Scoring Methodology and Live Privacy Audit Modal" width="100%" />
 </div>
 
 ---
 
 ## Architecture Overview
+
+### End-to-End Detection & Protection Pipeline
+
+```mermaid
+flowchart TD
+    subgraph Browser["Chrome Browser Context"]
+        NAV["webNavigation Monitor<br/>(BeforeNavigate / Completed / SPA)"]
+        CTX["Right-Click Context Menu<br/>(Inspect Link Before Click)"]
+        CS["Content Script (document_idle)<br/>DomObserver + Link & Submit Guards"]
+        DL["Download Listener (Opt-in)<br/>chrome.downloads.onCreated"]
+    end
+
+    subgraph Worker["MV3 Background Service Worker"]
+        RTR["Typed Message Router<br/>(Sender & Payload Validation)"]
+        ORCH["Race-Safe ScanOrchestrator"]
+    end
+
+    subgraph Engines["Independent Detection Engines (Offline-First)"]
+        URL["URL Analyzer<br/>Lexical · Entropy · IP · Punycode"]
+        DOMN["Domain Analyzer<br/>Public Suffix · Opt-in RDAP & DoH"]
+        BRND["Brand Impersonation<br/>Curated + Custom · Homoglyphs"]
+        THRT["ThreatIntelRegistry<br/>Local Rules · Cached OpenPhish & URLhaus"]
+        BEHV["BehaviorCorrelationEngine<br/>Forms · Iframes · Resources · Evasion"]
+    end
+
+    subgraph Scoring["Scoring & Persistence"]
+        SCOR["ExplainableRiskScorer<br/>DedupeKeys · 0–100 Score · Confidence"]
+        REPO["PhishGuardRepository<br/>chrome.storage.local (Coalesced)"]
+    end
+
+    subgraph Surfaces["User Protection Surfaces"]
+        POP["Extension Popup<br/>Gauge · Quick Trust/Block · Checks"]
+        DASH["SOC Dashboard & Audit Modal<br/>Overview · Forensics · Export JSON/CSV"]
+        BANNER["Closed Shadow DOM Banner<br/>Alerts · Outbound Link & Submit Confirm"]
+    end
+
+    NAV --> ORCH
+    CTX --> RTR
+    CS <-->|Typed IPC| RTR
+    DL --> ORCH
+    RTR --> ORCH
+
+    ORCH --> URL
+    ORCH --> DOMN
+    ORCH --> BRND
+    ORCH --> THRT
+    ORCH --> BEHV
+
+    URL --> SCOR
+    DOMN --> SCOR
+    BRND --> SCOR
+    THRT --> SCOR
+    BEHV --> SCOR
+
+    SCOR --> REPO
+    REPO -->|storage.onChanged| POP
+    REPO -->|storage.onChanged| DASH
+    ORCH -->|High Risk| BANNER
+```
+
+### Project Directory Structure
+
+```text
+phishguard/
+├── public/
+│   ├── manifest.json               # Chrome Extension Manifest V3 (minimal permissions)
+│   ├── icons/                      # Custom PhishGuard shield icons (16/32/48/128px)
+│   └── _locales/                   # Chrome i18n catalogs (en, es)
+├── src/
+│   ├── analysis/
+│   │   ├── url/                    # Lexical, Shannon entropy, IP, port, punycode, redirect checks
+│   │   ├── domain/                 # Public-suffix parsing + opt-in RDAP & Cloudflare DoH adapters
+│   │   └── brand/                  # Curated + custom brand catalog, RFC 3492 punycode, homoglyphs
+│   ├── behavior/                   # Form, iframe, external resource, evasion & correlation engines
+│   ├── background/                 # MV3 service worker, message router, ScanOrchestrator, alerts
+│   ├── content/                    # Incremental MutationObserver, outbound link & strict submit guards, Shadow DOM banner
+│   ├── downloads/                  # Opt-in executable / double-extension download risk inspector
+│   ├── navigation/                 # chrome.webNavigation listener & redirect burst analyzer
+│   ├── scoring/                    # ExplainableRiskScorer, Verified Checks & single-site JSON exporter
+│   ├── threat-intel/               # Local user rules, OpenPhish/URLhaus adapters, bounded cache & alarms
+│   ├── portability/                # Versioned rules, custom brands & audit log JSON/CSV import/export
+│   ├── storage/                    # Serialized chrome.storage.local repository & visit coalescing
+│   ├── popup/                      # Compact Tactical SOC popup UI
+│   ├── dashboard/                  # Multi-view Security Operations Console & Live Audit Modal
+│   ├── settings/                   # Protection policies, feeds, custom brands & portability controls
+│   ├── components/                 # Shared SOC UI cards, RiskGauge, charts & WebsiteAnalysisView
+│   └── shared/                     # Strict TypeScript contracts, URL sanitization, i18n & message guards
+├── scripts/                        # Manifest verification & reproducible ZIP release packager
+├── tests/
+│   ├── unit/                       # 15 Vitest suites (91 tests)
+│   └── e2e/                        # Playwright Chromium extension integration suite (6 tests)
+└── docs/                           # Chrome Web Store listing & privacy checklist
+```
+
+### Module Matrix
 
 | Layer | Location | Purpose | Offline Capable? |
 | --- | --- | --- | --- |
